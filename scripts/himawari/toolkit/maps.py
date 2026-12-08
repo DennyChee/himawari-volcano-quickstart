@@ -12,7 +12,6 @@
 import os
 import zipfile
 
-import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 import requests
@@ -203,7 +202,8 @@ def batch_plot(crop_list, what, out_dir, value_range=None, cmap="gray_r", label=
         recipe, needed, tag = None, sc.bands_in_expression(what), what
     file_tag = "".join(character if character.isalnum() else "_" for character in tag).strip("_").lower()
     os.makedirs(out_dir, exist_ok=True)
-    matplotlib.use("Agg", force=False)
+    # Do NOT switch the matplotlib backend here: it would stop plt.show() in the rest of a notebook.
+    # Each frame is closed after saving, so nothing is displayed or kept in memory.
     png_list = []
     for crop_index, crop_path in enumerate(sorted(crop_list, key=os.path.basename), start=1):
         try:
