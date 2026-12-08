@@ -33,6 +33,16 @@ DEFAULT_SETTINGS = {"BUCKET_H08": "noaa-himawari8", "BUCKET_H09": "noaa-himawari
 MAX_NOTEBOOK_SLOTS = 50
 
 
+class StopNotebook(Exception):
+    """
+    Raised to stop a notebook run on purpose (e.g. no data to work with). Jupyter stops 'Run All' at
+    the cell, and IPython shows only the message (via _render_traceback_), not a traceback.
+    """
+
+    def _render_traceback_(self):
+        return [str(self)]
+
+
 def run_dir_of(data_dir, run_name):
     """Absolute run folder <data_dir>/<run_name> (created if missing)."""
     run_dir = os.path.join(os.path.abspath(os.path.expanduser(data_dir)), run_name)
