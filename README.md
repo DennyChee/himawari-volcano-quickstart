@@ -30,7 +30,8 @@ jupyter lab                                                    # start it inside
 ```
 
 Then open `notebooks/himawari_volcano_quickstart.ipynb` and run the cells from top to bottom. Cells you are
-expected to change are marked **EDIT**. Nothing is downloaded until you set `RUN_DOWNLOAD = True`.
+expected to change are marked **EDIT**. `RUN_DOWNLOAD = True` (default) downloads after showing a size estimate;
+with `RUN_DOWNLOAD = False` the notebook only uses crops already on disk and stops at section 5 if there are none.
 
 Disk and network: one 10-minute time step downloads ~25-150 MB (2020 onwards; a few hundred MB before 2020,
 when the archive only has whole full-disk files), which is deleted after cropping. The notebook prints an
