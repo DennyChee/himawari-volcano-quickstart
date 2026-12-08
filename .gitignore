@@ -9,3 +9,6 @@
 basemap/
 __pycache__/
 .ipynb_checkpoints/
+
+# Default data folder of the notebook (DATA_DIR = "../himawari_quickstart_data")
+himawari_quickstart_data/
