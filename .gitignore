@@ -1,0 +1,11 @@
+# Data and outputs (crops, logs, figures are written to DATA_DIR, outside the repo by default)
+*.nc
+*.DAT
+*.bz2
+*.png
+*.gif
+*.csv
+*.zip
+basemap/
+__pycache__/
+.ipynb_checkpoints/

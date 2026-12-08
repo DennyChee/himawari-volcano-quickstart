@@ -1,0 +1,23 @@
+# Environment for notebooks/himawari_volcano_quickstart.ipynb (laptop or server).
+# Create:   conda env create -f notebooks/environment_quickstart.yml   (or mamba env create -f ...)
+# Use:      conda activate himawari_quickstart && jupyter lab   (start Jupyter inside the repository)
+# Tested:   fresh install on Linux 2026-12-08 (python 3.12, numpy 2.5, satpy 0.60): notebook ran end to end.
+name: himawari_quickstart
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - netcdf4
+  - satpy          # HSD reader (ahi_hsd) and CF writer used by the crop step
+  - pyorbital      # solar angles, Earth-Sun distance
+  - pyresample     # needed by satpy's crop
+  - geopandas      # coastline shapefile
+  - rasterio       # land mask for the coastline offset check
+  - requests
+  - pillow         # GIF animation
+  - jupyterlab
+  - ipykernel
